@@ -1,0 +1,68 @@
+[
+    {
+        "type": "sale",
+        "customerId": "a",
+        "customerName": "Customer a",
+        "customerStatus": "active",
+        "itemName": "tea",
+        "itemQuantity": 2,
+        "totalPrice": 500,
+        "saleDate": "2026-01-01",
+        "region": "north"
+    },
+    {
+        "type": "sale",
+        "customerId": "a",
+        "customerName": "Customer a",
+        "customerStatus": "active",
+        "itemName": "coffee",
+        "itemQuantity": 3,
+        "totalPrice": 1500,
+        "saleDate": "2026-01-10",
+        "region": "north"
+    },
+    {
+        "type": "sale",
+        "customerId": "b",
+        "customerName": "Customer b",
+        "customerStatus": "termed",
+        "itemName": "tea",
+        "itemQuantity": 7,
+        "totalPrice": 700,
+        "saleDate": "2026-01-15",
+        "region": "south"
+    },
+    {
+        "type": "sale",
+        "customerId": "c",
+        "customerName": "Customer c",
+        "customerStatus": "active",
+        "itemName": "coffee",
+        "itemQuantity": 5,
+        "totalPrice": 2000,
+        "saleDate": "2026-01-31",
+        "region": "north"
+    },
+    {
+        "type": "sale",
+        "customerId": "d",
+        "customerName": "Customer d",
+        "customerStatus": "active",
+        "itemName": "tea",
+        "itemQuantity": 2,
+        "totalPrice": 2000,
+        "saleDate": "2026-02-01",
+        "region": "north"
+    },
+    {
+        "type": "sale",
+        "customerId": "b",
+        "customerName": "Customer b",
+        "customerStatus": "active",
+        "itemName": "tea",
+        "itemQuantity": 1,
+        "totalPrice": 500,
+        "saleDate": "2026-01-20",
+        "region": "north"
+    }
+]

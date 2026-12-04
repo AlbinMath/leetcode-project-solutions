@@ -1,0 +1,332 @@
+[
+    {
+        "name": "public_add_update",
+        "group": "Public",
+        "description": "Adding then assigning quantity keeps catalogue and totals synchronized.",
+        "products": [
+            {
+                "id": "public-cap",
+                "name": "Linen Cap",
+                "priceCents": 800
+            },
+            {
+                "id": "public-shirt",
+                "name": "Linen Shirt",
+                "priceCents": 2300
+            }
+        ],
+        "initial": {
+            "products": [
+                {
+                    "id": "public-cap",
+                    "name": "Linen Cap",
+                    "priceCents": 800,
+                    "cartQuantity": 0
+                },
+                {
+                    "id": "public-shirt",
+                    "name": "Linen Shirt",
+                    "priceCents": 2300,
+                    "cartQuantity": 0
+                }
+            ],
+            "items": [],
+            "totalQuantity": 0,
+            "totalPriceCents": 0,
+            "empty": true
+        },
+        "steps": [
+            {
+                "method": "add",
+                "id": "public-cap",
+                "quantity": 1,
+                "expected": {
+                    "products": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "cartQuantity": 1
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "cartQuantity": 0
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "quantity": 1,
+                            "lineTotalCents": 800
+                        }
+                    ],
+                    "totalQuantity": 1,
+                    "totalPriceCents": 800,
+                    "empty": false
+                }
+            },
+            {
+                "method": "set",
+                "id": "public-cap",
+                "quantity": 3,
+                "expected": {
+                    "products": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "cartQuantity": 3
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "cartQuantity": 0
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "quantity": 3,
+                            "lineTotalCents": 2400
+                        }
+                    ],
+                    "totalQuantity": 3,
+                    "totalPriceCents": 2400,
+                    "empty": false
+                }
+            },
+            {
+                "method": "add",
+                "id": "public-shirt",
+                "quantity": 1,
+                "expected": {
+                    "products": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "cartQuantity": 3
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "cartQuantity": 1
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "quantity": 3,
+                            "lineTotalCents": 2400
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "quantity": 1,
+                            "lineTotalCents": 2300
+                        }
+                    ],
+                    "totalQuantity": 4,
+                    "totalPriceCents": 4700,
+                    "empty": false
+                }
+            }
+        ]
+    },
+    {
+        "name": "public_remove_readd",
+        "group": "Public",
+        "description": "A removed product returns at the end of the cart.",
+        "products": [
+            {
+                "id": "public-cap",
+                "name": "Linen Cap",
+                "priceCents": 800
+            },
+            {
+                "id": "public-shirt",
+                "name": "Linen Shirt",
+                "priceCents": 2300
+            }
+        ],
+        "initial": {
+            "products": [
+                {
+                    "id": "public-cap",
+                    "name": "Linen Cap",
+                    "priceCents": 800,
+                    "cartQuantity": 0
+                },
+                {
+                    "id": "public-shirt",
+                    "name": "Linen Shirt",
+                    "priceCents": 2300,
+                    "cartQuantity": 0
+                }
+            ],
+            "items": [],
+            "totalQuantity": 0,
+            "totalPriceCents": 0,
+            "empty": true
+        },
+        "steps": [
+            {
+                "method": "add",
+                "id": "public-cap",
+                "quantity": 1,
+                "expected": {
+                    "products": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "cartQuantity": 1
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "cartQuantity": 0
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "quantity": 1,
+                            "lineTotalCents": 800
+                        }
+                    ],
+                    "totalQuantity": 1,
+                    "totalPriceCents": 800,
+                    "empty": false
+                }
+            },
+            {
+                "method": "add",
+                "id": "public-shirt",
+                "quantity": 1,
+                "expected": {
+                    "products": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "cartQuantity": 1
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "cartQuantity": 1
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "quantity": 1,
+                            "lineTotalCents": 800
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "quantity": 1,
+                            "lineTotalCents": 2300
+                        }
+                    ],
+                    "totalQuantity": 2,
+                    "totalPriceCents": 3100,
+                    "empty": false
+                }
+            },
+            {
+                "method": "set",
+                "id": "public-cap",
+                "quantity": 0,
+                "expected": {
+                    "products": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "cartQuantity": 0
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "cartQuantity": 1
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "quantity": 1,
+                            "lineTotalCents": 2300
+                        }
+                    ],
+                    "totalQuantity": 1,
+                    "totalPriceCents": 2300,
+                    "empty": false
+                }
+            },
+            {
+                "method": "add",
+                "id": "public-cap",
+                "quantity": 1,
+                "expected": {
+                    "products": [
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "cartQuantity": 1
+                        },
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "cartQuantity": 1
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": "public-shirt",
+                            "name": "Linen Shirt",
+                            "priceCents": 2300,
+                            "quantity": 1,
+                            "lineTotalCents": 2300
+                        },
+                        {
+                            "id": "public-cap",
+                            "name": "Linen Cap",
+                            "priceCents": 800,
+                            "quantity": 1,
+                            "lineTotalCents": 800
+                        }
+                    ],
+                    "totalQuantity": 2,
+                    "totalPriceCents": 3100,
+                    "empty": false
+                }
+            }
+        ]
+    }
+]

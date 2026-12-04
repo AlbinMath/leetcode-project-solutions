@@ -1,0 +1,33 @@
+Q1
+How does your design let marketing build a new campaign, or add a rule for a signal that is not validated yet, such as artists from the customer's hometown, without changing the recommender? What makes a rule safe to reuse across campaigns and customers?
+
+Answer:
+The design separates campaign orchestration (`Recommender`) from predicate evaluation (`Rule`) using a single structural protocol: `Rule.matches(event, context) -> bool`. Because `Campaign` is just data (a name, an ordered sequence of `Rule` tiers, and a `limit`) and `all_of` / `any_of` compose any objects satisfying the `Rule` protocol to arbitrary depth, marketing can assemble new campaigns purely by combining existing rule primitives without modifying `Recommender`. Similarly, engineering can introduce an experimental signal—such as an `ArtistFromHometown` rule—by implementing `matches(event, context)` in a standalone class (or separate module) that reads the event and `RecommendationContext` (extending the context or reading attached metadata if needed), and plugging it straight into `all_of`, `any_of`, or a `Campaign` tier without touching `Recommender.recommend`.
+
+A rule is safe to reuse across campaigns and customers when it is completely stateless and side-effect-free with respect to evaluation: its return value depends solely on the `(event, context)` arguments passed to `matches`, never on mutable instance caches (such as caching distances only by `event.id`) or shared global state. Immutable configuration (such as `self.miles` or `tuple(rules)`) combined with pure per-call evaluation guarantees that sharing one rule object across concurrent or sequential customers and multiple campaigns never leaks one customer's result into another's.
+
+
+Q2
+Weather, seasonality and repeating event names are signals the team has not validated. How would you try one of them on real traffic before every campaign depends on it, and what would you measure?
+
+Answer:
+To test an unvalidated signal—say, avoiding outdoor events when rain is forecast, or filtering/boosting repeating event names—safely on real traffic, I would implement it as a standalone, stateless `Rule` and run a controlled A/B experiment on a small traffic slice (for example, 5%–10% of users on one non-critical campaign) rather than enabling it globally:
+1. Canary / Shadow or Tiered Rollout: First run the rule in shadow mode (logging what it would have matched without changing returned results) to verify latency, missing-data fallback rates, and match volume. Next, run an A/B test where the control group receives the existing campaign tiers and the treatment group places the experimental rule in an early tier (e.g., `[all_of(this_weekend(), nearby, clear_weather()), all_of(this_weekend(), nearby)]`) so that if the signal is too strict or data is missing, the existing tier naturally catches the customer without dropping coverage.
+2. What to measure:
+   - Engagement & conversion: click-through rate (CTR), ticket purchase / checkout conversion rate, and revenue per recipient.
+   - Coverage & fallback health: percentage of impressions served by Tier 1 vs. later tiers vs. the last-resort fallback, plus empty-result rate.
+   - Guardrails & operational health: rule evaluation latency (especially if external weather/metadata lookups are involved), error/missing-signal rate, and unsubscribe or complaint rates.
+
+
+Q3
+Every customer should receive some recommendation even with little signal. How does your recommender guarantee that, and how would you keep fallback results relevant and visible in analytics?
+
+Answer:
+`Recommender.recommend` guarantees non-empty results whenever at least one eligible event exists by decoupling eligibility from rule matching and applying an unconditional last-resort fallback:
+1. It first builds the full sorted list of `eligible` events (`starts_at >= now` and at least one listing with `quantity > 0`), ordered deterministically by `(starts_at, id)`.
+2. It evaluates each campaign tier in order across all eligible events and returns up to `campaign.limit` matches from the first tier that produces at least one match.
+3. If every tier produces zero matches—whether because the customer has no `location` or `home_city`, their city is unknown, or no event satisfies strict tier constraints—it unconditionally returns `eligible[:campaign.limit]` for every customer, regardless of whether location fields are set. Only when zero eligible events exist in inventory does `recommend` return `[]`.
+
+To keep fallback results relevant and visible in analytics:
+- Relevance: Beyond chronological `(starts_at, id)` ordering, fallback candidates can be ranked by lightweight, universal signals that need no personal location—such as remaining ticket availability, regional/overall popularity, or broad city-level defaults when only `home_city` is known—and exclude stale or nearly sold-out edge cases via minimum inventory thresholds.
+- Analytics visibility: `recommend` (or a richer structured result wrapper alongside it) should emit/log structured telemetry tagging each served recommendation set with `campaign.name`, `matched_tier_index` (e.g., `0`, `1`, or `"fallback"`), `customer_signal_state` (`has_coordinates`, `has_home_city`, or `none`), and `eligible_count`. Tracking fallback rate and fallback CTR separately prevents high fallback volume from silently masking broken rules or missing location coverage.

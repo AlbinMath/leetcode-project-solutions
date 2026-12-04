@@ -1,0 +1,388 @@
+[
+    {
+        "name": "public_filter",
+        "group": "Public",
+        "description": "Select debit to show only its projected row.",
+        "transactions": [
+            {
+                "id": 501,
+                "date": "06-02-2026",
+                "txnType": "credit",
+                "amount": "$12.30",
+                "location": {
+                    "id": 17,
+                    "address": "6 River Road",
+                    "city": "Bayview",
+                    "zipCode": 10001
+                }
+            },
+            {
+                "id": 502,
+                "date": "07-02-2026",
+                "txnType": "debit",
+                "amount": "$4.50",
+                "location": {
+                    "id": 18,
+                    "address": "9 Field Walk",
+                    "city": "Hilltown",
+                    "zipCode": 10002
+                }
+            }
+        ],
+        "initial": {
+            "activeFilter": "all",
+            "filters": [
+                {
+                    "filter": "all",
+                    "active": true
+                },
+                {
+                    "filter": "credit",
+                    "active": false
+                },
+                {
+                    "filter": "debit",
+                    "active": false
+                }
+            ],
+            "items": [
+                {
+                    "id": 501,
+                    "address": "6 River Road",
+                    "city": "Bayview",
+                    "amount": "$12.30",
+                    "date": "06-02-2026"
+                },
+                {
+                    "id": 502,
+                    "address": "9 Field Walk",
+                    "city": "Hilltown",
+                    "amount": "$4.50",
+                    "date": "07-02-2026"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "method": "filter",
+                "filter": "debit",
+                "expected": {
+                    "activeFilter": "debit",
+                    "filters": [
+                        {
+                            "filter": "all",
+                            "active": false
+                        },
+                        {
+                            "filter": "credit",
+                            "active": false
+                        },
+                        {
+                            "filter": "debit",
+                            "active": true
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": 502,
+                            "address": "9 Field Walk",
+                            "city": "Hilltown",
+                            "amount": "$4.50",
+                            "date": "07-02-2026"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "name": "public_replace",
+        "group": "Public",
+        "description": "Replacement retains debit selection and replaces the visible row.",
+        "transactions": [
+            {
+                "id": 501,
+                "date": "06-02-2026",
+                "txnType": "credit",
+                "amount": "$12.30",
+                "location": {
+                    "id": 17,
+                    "address": "6 River Road",
+                    "city": "Bayview",
+                    "zipCode": 10001
+                }
+            },
+            {
+                "id": 502,
+                "date": "07-02-2026",
+                "txnType": "debit",
+                "amount": "$4.50",
+                "location": {
+                    "id": 18,
+                    "address": "9 Field Walk",
+                    "city": "Hilltown",
+                    "zipCode": 10002
+                }
+            }
+        ],
+        "initial": {
+            "activeFilter": "all",
+            "filters": [
+                {
+                    "filter": "all",
+                    "active": true
+                },
+                {
+                    "filter": "credit",
+                    "active": false
+                },
+                {
+                    "filter": "debit",
+                    "active": false
+                }
+            ],
+            "items": [
+                {
+                    "id": 501,
+                    "address": "6 River Road",
+                    "city": "Bayview",
+                    "amount": "$12.30",
+                    "date": "06-02-2026"
+                },
+                {
+                    "id": 502,
+                    "address": "9 Field Walk",
+                    "city": "Hilltown",
+                    "amount": "$4.50",
+                    "date": "07-02-2026"
+                }
+            ]
+        },
+        "steps": [
+            {
+                "method": "filter",
+                "filter": "debit",
+                "expected": {
+                    "activeFilter": "debit",
+                    "filters": [
+                        {
+                            "filter": "all",
+                            "active": false
+                        },
+                        {
+                            "filter": "credit",
+                            "active": false
+                        },
+                        {
+                            "filter": "debit",
+                            "active": true
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": 502,
+                            "address": "9 Field Walk",
+                            "city": "Hilltown",
+                            "amount": "$4.50",
+                            "date": "07-02-2026"
+                        }
+                    ]
+                }
+            },
+            {
+                "method": "replace",
+                "transactions": [
+                    {
+                        "id": 503,
+                        "date": "08-02-2026",
+                        "txnType": "debit",
+                        "amount": "$8.00",
+                        "location": {
+                            "id": 19,
+                            "address": "2 Lake Street",
+                            "city": "Waterton",
+                            "zipCode": 10003
+                        }
+                    }
+                ],
+                "expected": {
+                    "activeFilter": "debit",
+                    "filters": [
+                        {
+                            "filter": "all",
+                            "active": false
+                        },
+                        {
+                            "filter": "credit",
+                            "active": false
+                        },
+                        {
+                            "filter": "debit",
+                            "active": true
+                        }
+                    ],
+                    "items": [
+                        {
+                            "id": 503,
+                            "address": "2 Lake Street",
+                            "city": "Waterton",
+                            "amount": "$8.00",
+                            "date": "08-02-2026"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "name": "empty_filter_repeat_and_unicode_whitespace",
+        "group": "Public",
+        "description": "Preserve Unicode, whitespace, 53-bit IDs, repeated filters, and empty replacements.",
+        "transactions": [
+            {
+                "id": -9007199254740991,
+                "date": "2026‑02‑09",
+                "txnType": "debit",
+                "amount": " € 1,250.00 ",
+                "location": {
+                    "id": 0,
+                    "address": " 12 Rue Café ",
+                    "city": "München ",
+                    "zipCode": -42
+                }
+            },
+            {
+                "id": 0,
+                "date": " 2026/02/10 ",
+                "txnType": "debit",
+                "amount": "-$0.00",
+                "location": {
+                    "id": 9007199254740991,
+                    "address": "  00 Main",
+                    "city": "Zürich",
+                    "zipCode": 0
+                }
+            }
+        ],
+        "initial": {
+            "activeFilter": "all",
+            "filters": [
+                {"filter": "all", "active": true},
+                {"filter": "credit", "active": false},
+                {"filter": "debit", "active": false}
+            ],
+            "items": [
+                {
+                    "id": -9007199254740991,
+                    "address": " 12 Rue Café ",
+                    "city": "München ",
+                    "amount": " € 1,250.00 ",
+                    "date": "2026‑02‑09"
+                },
+                {
+                    "id": 0,
+                    "address": "  00 Main",
+                    "city": "Zürich",
+                    "amount": "-$0.00",
+                    "date": " 2026/02/10 "
+                }
+            ]
+        },
+        "steps": [
+            {
+                "method": "filter",
+                "filter": "credit",
+                "expected": {
+                    "activeFilter": "credit",
+                    "filters": [
+                        {"filter": "all", "active": false},
+                        {"filter": "credit", "active": true},
+                        {"filter": "debit", "active": false}
+                    ],
+                    "items": []
+                }
+            },
+            {
+                "method": "filter",
+                "filter": "credit",
+                "expected": {
+                    "activeFilter": "credit",
+                    "filters": [
+                        {"filter": "all", "active": false},
+                        {"filter": "credit", "active": true},
+                        {"filter": "debit", "active": false}
+                    ],
+                    "items": []
+                }
+            },
+            {
+                "method": "replace",
+                "transactions": [],
+                "expected": {
+                    "activeFilter": "credit",
+                    "filters": [
+                        {"filter": "all", "active": false},
+                        {"filter": "credit", "active": true},
+                        {"filter": "debit", "active": false}
+                    ],
+                    "items": []
+                }
+            },
+            {
+                "method": "replace",
+                "transactions": [
+                    {
+                        "id": 9007199254740991,
+                        "date": "2026-02-11",
+                        "txnType": "credit",
+                        "amount": "+¥500",
+                        "location": {
+                            "id": 1,
+                            "address": " Tokyo Tower ",
+                            "city": "東京",
+                            "zipCode": 1050011
+                        }
+                    }
+                ],
+                "expected": {
+                    "activeFilter": "credit",
+                    "filters": [
+                        {"filter": "all", "active": false},
+                        {"filter": "credit", "active": true},
+                        {"filter": "debit", "active": false}
+                    ],
+                    "items": [
+                        {
+                            "id": 9007199254740991,
+                            "address": " Tokyo Tower ",
+                            "city": "東京",
+                            "amount": "+¥500",
+                            "date": "2026-02-11"
+                        }
+                    ]
+                }
+            },
+            {
+                "method": "filter",
+                "filter": "all",
+                "expected": {
+                    "activeFilter": "all",
+                    "filters": [
+                        {"filter": "all", "active": true},
+                        {"filter": "credit", "active": false},
+                        {"filter": "debit", "active": false}
+                    ],
+                    "items": [
+                        {
+                            "id": 9007199254740991,
+                            "address": " Tokyo Tower ",
+                            "city": "東京",
+                            "amount": "+¥500",
+                            "date": "2026-02-11"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+]

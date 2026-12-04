@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font:
+        16px system-ui,
+        sans-serif;
+    margin: 0;
+    background: #eef3f2;
+    color: #23413e;
+}
+
+main {
+    max-width: 740px;
+    margin: 40px auto;
+    padding: 28px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #637e79;
+}
+
+h1 {
+    font:
+        40px Georgia,
+        serif;
+    margin: 10px 0;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    margin: 28px 0;
+}
+
+button {
+    font: inherit;
+    padding: 10px 18px;
+    background: #fff;
+    border: 1px solid #aec2bd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+    background: #255c53;
+    color: white;
+    border-color: #255c53;
+}
+
+.transaction-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 20px;
+    margin-bottom: 12px;
+    border: 1px solid #d1dedb;
+    background: white;
+    border-radius: 10px;
+}
+
+.transaction-item span {
+    white-space: pre-wrap;
+}
+
+.address {
+    font-weight: 600;
+}
+
+.city,
+.date {
+    font-size: 14px;
+    color: #607873;
+}
+
+.amount {
+    text-align: right;
+    font-weight: 600;
+}
+
+.date {
+    text-align: right;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+    main {
+        margin: 10px;
+        padding: 18px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}

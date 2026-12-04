@@ -1,0 +1,633 @@
+[
+    {
+        "name": "example_report",
+        "description": "Repeated sales count customers once and rank quantity separately from spend.",
+        "documents": [
+            {
+                "type": "sale",
+                "customerId": "a",
+                "customerName": "Customer a",
+                "customerStatus": "active",
+                "itemName": "tea",
+                "itemQuantity": 2,
+                "totalPrice": 500,
+                "saleDate": "2026-01-01",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "a",
+                "customerName": "Customer a",
+                "customerStatus": "active",
+                "itemName": "coffee",
+                "itemQuantity": 3,
+                "totalPrice": 1500,
+                "saleDate": "2026-01-10",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "b",
+                "customerName": "Customer b",
+                "customerStatus": "termed",
+                "itemName": "tea",
+                "itemQuantity": 7,
+                "totalPrice": 700,
+                "saleDate": "2026-01-15",
+                "region": "south"
+            },
+            {
+                "type": "sale",
+                "customerId": "c",
+                "customerName": "Customer c",
+                "customerStatus": "active",
+                "itemName": "coffee",
+                "itemQuantity": 5,
+                "totalPrice": 2000,
+                "saleDate": "2026-01-31",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "d",
+                "customerName": "Customer d",
+                "customerStatus": "active",
+                "itemName": "tea",
+                "itemQuantity": 2,
+                "totalPrice": 2000,
+                "saleDate": "2026-02-01",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "b",
+                "customerName": "Customer b",
+                "customerStatus": "active",
+                "itemName": "tea",
+                "itemQuantity": 1,
+                "totalPrice": 500,
+                "saleDate": "2026-01-20",
+                "region": "north"
+            }
+        ],
+        "steps": [
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2026-01-01",
+                    "end": "2026-02-01",
+                    "k": 2
+                },
+                "status": 200,
+                "expect": {
+                    "active_customers": 3,
+                    "total_quantity": 18,
+                    "total_spend_cents": 5200,
+                    "quantity_leaders": [
+                        {
+                            "customer_id": "b",
+                            "quantity": 8
+                        },
+                        {
+                            "customer_id": "a",
+                            "quantity": 5
+                        }
+                    ],
+                    "spend_leaders": [
+                        {
+                            "customer_id": "a",
+                            "spend_cents": 2000
+                        },
+                        {
+                            "customer_id": "c",
+                            "spend_cents": 2000
+                        }
+                    ],
+                    "item_leaders": [
+                        {
+                            "item": "tea",
+                            "quantity": 10
+                        },
+                        {
+                            "item": "coffee",
+                            "quantity": 8
+                        }
+                    ]
+                }
+            }
+        ],
+        "group": "query"
+    },
+    {
+        "name": "empty_interval",
+        "description": "Empty intervals return zero totals; only the end-only sentinel includes the last supported sale date.",
+        "documents": [
+            {
+                "type": "sale",
+                "customerId": "a",
+                "customerName": "Customer a",
+                "customerStatus": "active",
+                "itemName": "tea",
+                "itemQuantity": 2,
+                "totalPrice": 500,
+                "saleDate": "2026-01-01",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "a",
+                "customerName": "Customer a",
+                "customerStatus": "active",
+                "itemName": "coffee",
+                "itemQuantity": 3,
+                "totalPrice": 1500,
+                "saleDate": "2026-01-10",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "b",
+                "customerName": "Customer b",
+                "customerStatus": "termed",
+                "itemName": "tea",
+                "itemQuantity": 7,
+                "totalPrice": 700,
+                "saleDate": "2026-01-15",
+                "region": "south"
+            },
+            {
+                "type": "sale",
+                "customerId": "c",
+                "customerName": "Customer c",
+                "customerStatus": "active",
+                "itemName": "coffee",
+                "itemQuantity": 5,
+                "totalPrice": 2000,
+                "saleDate": "2026-01-31",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "d",
+                "customerName": "Customer d",
+                "customerStatus": "active",
+                "itemName": "tea",
+                "itemQuantity": 2,
+                "totalPrice": 2000,
+                "saleDate": "2026-02-01",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "b",
+                "customerName": "Customer b",
+                "customerStatus": "active",
+                "itemName": "tea",
+                "itemQuantity": 1,
+                "totalPrice": 500,
+                "saleDate": "2026-01-20",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "last_public",
+                "customerName": "Customer last_public",
+                "customerStatus": "active",
+                "itemName": "final_public",
+                "itemQuantity": 3,
+                "totalPrice": 451,
+                "saleDate": "2099-12-31",
+                "region": "west"
+            },
+            {
+                "type": "sale",
+                "customerId": "before_last_public",
+                "customerName": "Public previous customer",
+                "customerStatus": "active",
+                "itemName": "previous_public",
+                "itemQuantity": 7,
+                "totalPrice": 773,
+                "saleDate": "2099-12-29",
+                "region": "west"
+            }
+        ],
+        "steps": [
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2026-03-01",
+                    "end": "2026-04-01"
+                },
+                "status": 200,
+                "expect": {
+                    "active_customers": 0,
+                    "total_quantity": 0,
+                    "total_spend_cents": 0,
+                    "quantity_leaders": [],
+                    "spend_leaders": [],
+                    "item_leaders": []
+                }
+            },
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2099-12-30",
+                    "end": "2100-01-01"
+                },
+                "status": 200,
+                "expect": {
+                    "active_customers": 1,
+                    "total_quantity": 3,
+                    "total_spend_cents": 451,
+                    "quantity_leaders": [
+                        {
+                            "customer_id": "last_public",
+                            "quantity": 3
+                        }
+                    ],
+                    "spend_leaders": [
+                        {
+                            "customer_id": "last_public",
+                            "spend_cents": 451
+                        }
+                    ],
+                    "item_leaders": [
+                        {
+                            "item": "final_public",
+                            "quantity": 3
+                        }
+                    ]
+                }
+            },
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2099-12-29",
+                    "end": "2100-01-03"
+                },
+                "status": 400,
+                "expect": {
+                    "error": "invalid_request"
+                }
+            },
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2099-12-29",
+                    "end": "2099-12-31"
+                },
+                "status": 200,
+                "expect": {
+                    "active_customers": 1,
+                    "total_quantity": 7,
+                    "total_spend_cents": 773,
+                    "quantity_leaders": [
+                        {
+                            "customer_id": "before_last_public",
+                            "quantity": 7
+                        }
+                    ],
+                    "spend_leaders": [
+                        {
+                            "customer_id": "before_last_public",
+                            "spend_cents": 773
+                        }
+                    ],
+                    "item_leaders": [
+                        {
+                            "item": "previous_public",
+                            "quantity": 7
+                        }
+                    ]
+                }
+            }
+        ],
+        "group": "query"
+    },
+    {
+        "name": "filters_status_null_region_and_ties",
+        "description": "Verify status, exact case-sensitive region/item filters, null exclusions, ineligible rows, and UTF-8 byte tie-breaking.",
+        "documents": [
+            {
+                "type": "sale",
+                "customerId": "a",
+                "customerName": "Lower a",
+                "customerStatus": "active",
+                "itemName": "Tea_A",
+                "itemQuantity": 4,
+                "totalPrice": 1000,
+                "saleDate": "2026-05-01",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "B",
+                "customerName": "Upper B",
+                "customerStatus": "active",
+                "itemName": "tea_a",
+                "itemQuantity": 4,
+                "totalPrice": 1000,
+                "saleDate": "2026-05-02",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "c",
+                "customerName": "Termed c",
+                "customerStatus": "termed",
+                "itemName": "Tea_A",
+                "itemQuantity": 5,
+                "totalPrice": 800,
+                "saleDate": "2026-05-03",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "d",
+                "customerName": "Null region d",
+                "customerStatus": "termed",
+                "itemName": "coffee",
+                "itemQuantity": 5,
+                "totalPrice": 800,
+                "saleDate": "2026-05-04",
+                "region": null
+            },
+            {
+                "type": "sale",
+                "customerId": "e",
+                "customerName": "Upper NORTH e",
+                "customerStatus": "active",
+                "itemName": "coffee",
+                "itemQuantity": 9,
+                "totalPrice": 2500,
+                "saleDate": "2026-05-05",
+                "region": "NORTH"
+            },
+            {
+                "type": "refund",
+                "customerId": "a",
+                "customerName": "Non-sale",
+                "customerStatus": "active",
+                "itemName": "Tea_A",
+                "itemQuantity": 100,
+                "totalPrice": 9999,
+                "saleDate": "2026-05-06",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "f",
+                "customerName": "Bad status",
+                "customerStatus": "unknown",
+                "itemName": "Tea_A",
+                "itemQuantity": 50,
+                "totalPrice": 5000,
+                "saleDate": "2026-05-06",
+                "region": "north"
+            },
+            {
+                "type": "sale",
+                "customerId": "g",
+                "customerName": "Missing date",
+                "customerStatus": "active",
+                "itemName": "Tea_A",
+                "itemQuantity": 50,
+                "totalPrice": 5000,
+                "saleDate": null,
+                "region": "north"
+            }
+        ],
+        "steps": [
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2026-05-01",
+                    "end": "2026-05-10",
+                    "k": 1,
+                    "status": "termed"
+                },
+                "status": 200,
+                "expect": {
+                    "active_customers": 0,
+                    "total_quantity": 10,
+                    "total_spend_cents": 1600,
+                    "quantity_leaders": [{"customer_id": "c", "quantity": 5}],
+                    "spend_leaders": [{"customer_id": "c", "spend_cents": 800}],
+                    "item_leaders": [{"item": "Tea_A", "quantity": 5}]
+                }
+            },
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2026-05-01",
+                    "end": "2026-05-10",
+                    "k": 2,
+                    "region": "north"
+                },
+                "status": 200,
+                "expect": {
+                    "active_customers": 2,
+                    "total_quantity": 13,
+                    "total_spend_cents": 2800,
+                    "quantity_leaders": [
+                        {"customer_id": "c", "quantity": 5},
+                        {"customer_id": "B", "quantity": 4}
+                    ],
+                    "spend_leaders": [
+                        {"customer_id": "B", "spend_cents": 1000},
+                        {"customer_id": "a", "spend_cents": 1000}
+                    ],
+                    "item_leaders": [
+                        {"item": "Tea_A", "quantity": 9},
+                        {"item": "tea_a", "quantity": 4}
+                    ]
+                }
+            },
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2026-05-01",
+                    "end": "2026-05-10",
+                    "region": null,
+                    "item": "coffee"
+                },
+                "status": 200,
+                "expect": {
+                    "active_customers": 1,
+                    "total_quantity": 14,
+                    "total_spend_cents": 3300,
+                    "quantity_leaders": [
+                        {"customer_id": "e", "quantity": 9},
+                        {"customer_id": "d", "quantity": 5}
+                    ],
+                    "spend_leaders": [
+                        {"customer_id": "e", "spend_cents": 2500},
+                        {"customer_id": "d", "spend_cents": 800}
+                    ],
+                    "item_leaders": [
+                        {"item": "coffee", "quantity": 14}
+                    ]
+                }
+            }
+        ],
+        "group": "query"
+    },
+    {
+        "name": "audit_budget_and_binding",
+        "description": "Enforce parameter binding for quote/wildcard strings and stay within the 32 + 3*k row budget.",
+        "documents": [
+            {
+                "type": "sale",
+                "customerId": "inj_cust",
+                "customerName": "Literal Special",
+                "customerStatus": "active",
+                "itemName": "tea%",
+                "itemQuantity": 6,
+                "totalPrice": 1200,
+                "saleDate": "2026-06-15",
+                "region": "north' OR '1'='1%;_"
+            }
+        ],
+        "padding": {
+            "count": 120,
+            "prefix": "pad_",
+            "template": {
+                "type": "sale",
+                "customerStatus": "active",
+                "itemName": "tea_other",
+                "itemQuantity": 1,
+                "totalPrice": 100,
+                "saleDate": "2026-06-15",
+                "region": "west"
+            }
+        },
+        "steps": [
+            {
+                "path": "/report",
+                "json": {
+                    "start": "2026-06-01",
+                    "end": "2026-07-01",
+                    "k": 3,
+                    "region": "north' OR '1'='1%;_",
+                    "item": "tea%"
+                },
+                "status": 200,
+                "expect": {
+                    "active_customers": 1,
+                    "total_quantity": 6,
+                    "total_spend_cents": 1200,
+                    "quantity_leaders": [{"customer_id": "inj_cust", "quantity": 6}],
+                    "spend_leaders": [{"customer_id": "inj_cust", "spend_cents": 1200}],
+                    "item_leaders": [{"item": "tea%", "quantity": 6}]
+                }
+            },
+            {
+                "audit": {
+                    "max_rows": 41,
+                    "forbidden": "north' OR '1'='1%;_"
+                }
+            }
+        ],
+        "group": "audit"
+    },
+    {
+        "name": "validation_and_http_errors",
+        "description": "Validate numeric k spellings, date bounds, unknown fields, malformed JSON, and routing errors.",
+        "documents": [
+            {
+                "type": "sale",
+                "customerId": "a",
+                "customerName": "Customer a",
+                "customerStatus": "active",
+                "itemName": "tea",
+                "itemQuantity": 2,
+                "totalPrice": 500,
+                "saleDate": "2026-01-01",
+                "region": "north"
+            }
+        ],
+        "steps": [
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-02-01", "k": 1.0},
+                "status": 200,
+                "expect": {"active_customers": 1, "total_quantity": 2, "total_spend_cents": 500}
+            },
+            {
+                "path": "/report",
+                "raw": "{\"start\":\"2026-01-01\",\"end\":\"2026-02-01\",\"k\":1e0}",
+                "content_type": "application/json",
+                "status": 200,
+                "expect": {"active_customers": 1, "total_quantity": 2, "total_spend_cents": 500}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-02-01", "k": null},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-02-01", "k": true},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-02-01", "k": 1.5},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-02-01", "k": 21},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-02-30", "end": "2026-03-01"},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-01-01"},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-02-01", "extra": 1},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-02-01", "status": "unknown"},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "json": {"start": "2026-01-01", "end": "2026-02-01", "region": ""},
+                "status": 400,
+                "expect": {"error": "invalid_request"}
+            },
+            {
+                "path": "/report",
+                "raw": "{bad",
+                "content_type": "application/json",
+                "status": 400,
+                "expect": {"error": "invalid_json"}
+            },
+            {
+                "method": "GET",
+                "path": "/report",
+                "status": 404,
+                "expect": {"error": "not_found"}
+            }
+        ],
+        "group": "validation"
+    }
+]

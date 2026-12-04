@@ -1,0 +1,14 @@
+Q1
+How do you preserve the selected filter when it is selected again or the records are replaced?
+
+In `TransactionsList` (`transactions.py`), the active filter state (`self._active_filter`, initialized to `"all"`) is stored independently from the copied transaction list (`self._records`). Calling `selectFilter(filter)` assigns `self._active_filter = filter` without resetting `self._records` or falling back when zero records match, so selecting the already active filter again is idempotent and leaves that filter selected even when the filtered item list is empty.
+
+When `replaceTransactions(transactions)` is called, it overwrites only `self._records` using `_copy_records(transactions)` while leaving `self._active_filter` completely untouched. Every subsequent call to `snapshot()` builds fresh `FilterState` entries in `_FILTER_ORDER = ("all", "credit", "debit")` with `active = (name == self._active_filter)` and filters the newly stored records by `self._active_filter`, so replacing the list (including replacing with an empty list) immediately reflects the preserved filter in `activeFilter`, `filters`, and `items`.
+
+
+Q2
+How did you check nested input ownership and historical snapshots?
+
+Nested input ownership and historical snapshot isolation are verified across both `public_cases.json` and `test_client.py`. In `test_client.py`, `exercise` runs each fixture in `public_cases.json` (`public_filter`, `public_replace`, and `empty_filter_repeat_and_unicode_whitespace`), compares `plain(values)` against `original_values` immediately after both `TransactionsList(values)` and `view.replaceTransactions(values)` to confirm inputs were not mutated, and then runs `tamper(values)` to overwrite the nested `values[0].location.address`, overwrite `values[0].amount`, and clear `values` before verifying the view.
+
+At every step of `exercise`, `check(expected)` retains every prior result in `held`, corrupts a separate `disposable = view.snapshot()` via `mutate_snapshot` (mutating `ListSnapshot`, `FilterState`, and `TransactionItem` fields and clearing `filters` and `items` lists), mutates and clears a sibling `other = TransactionsList(...)`, and re-asserts that all historical snapshots in `held` and `view.snapshot()` remain unchanged. In addition, `test_nested_input_and_snapshot_isolation` in `test_client.py` explicitly mutates nested `Location` (`address`, `city`), `Transaction` (`amount`, `date`, `txnType`), and input lists after both construction and `replaceTransactions`, corrupts a disposable snapshot with `mutate_snapshot`, performs further replacements and filter changes, and re-verifies that `snap_initial`, `snap_credit`, and `snap_replaced` retain their original values.

@@ -1,0 +1,689 @@
+[
+    {
+        "name": "public_submit",
+        "group": "Public",
+        "description": "A valid touched form enables submit.",
+        "currentYear": 2026,
+        "initial": {
+            "fields": {
+                "number": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                },
+                "name": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                },
+                "month": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                },
+                "year": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                },
+                "cvv": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                }
+            },
+            "canSubmit": false
+        },
+        "steps": [
+            {
+                "method": "change",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "number",
+                "value": "1234567890123456"
+            },
+            {
+                "method": "change",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "name",
+                "value": "JoDoe"
+            },
+            {
+                "method": "change",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "04",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "month",
+                "value": "04"
+            },
+            {
+                "method": "change",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "04",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "2028",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "year",
+                "value": "2028"
+            },
+            {
+                "method": "change",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "04",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "2028",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "007",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "cvv",
+                "value": "007"
+            },
+            {
+                "method": "blur",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "04",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "2028",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "007",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "number"
+            },
+            {
+                "method": "blur",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "04",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "2028",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "007",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "name"
+            },
+            {
+                "method": "blur",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "04",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "2028",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "007",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "month"
+            },
+            {
+                "method": "blur",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "04",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "2028",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "007",
+                            "touched": false,
+                            "valid": true,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "year"
+            },
+            {
+                "method": "blur",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "1234567890123456",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "JoDoe",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "04",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "2028",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "007",
+                            "touched": true,
+                            "valid": true,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": true
+                },
+                "field": "cvv"
+            }
+        ]
+    },
+    {
+        "name": "public_error_reset",
+        "group": "Public",
+        "description": "A blurred invalid name shows an error until reset.",
+        "currentYear": 2026,
+        "initial": {
+            "fields": {
+                "number": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                },
+                "name": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                },
+                "month": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                },
+                "year": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                },
+                "cvv": {
+                    "value": "",
+                    "touched": false,
+                    "valid": false,
+                    "error": null
+                }
+            },
+            "canSubmit": false
+        },
+        "steps": [
+            {
+                "method": "change",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "Jo Doe",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "name",
+                "value": "Jo Doe"
+            },
+            {
+                "method": "blur",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "Jo Doe",
+                            "touched": true,
+                            "valid": false,
+                            "error": "Invalid Card Name"
+                        },
+                        "month": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                },
+                "field": "name"
+            },
+            {
+                "method": "reset",
+                "expected": {
+                    "fields": {
+                        "number": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "name": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "month": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "year": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        },
+                        "cvv": {
+                            "value": "",
+                            "touched": false,
+                            "valid": false,
+                            "error": null
+                        }
+                    },
+                    "canSubmit": false
+                }
+            }
+        ]
+    },
+    {
+        "name": "non_default_year_reset_and_snapshots",
+        "group": "Public",
+        "description": "Non-default year window (2096..2099) survives reset and keeps snapshots independent.",
+        "currentYear": 2096,
+        "initial": {
+            "fields": {
+                "number": {"value": "", "touched": false, "valid": false, "error": null},
+                "name": {"value": "", "touched": false, "valid": false, "error": null},
+                "month": {"value": "", "touched": false, "valid": false, "error": null},
+                "year": {"value": "", "touched": false, "valid": false, "error": null},
+                "cvv": {"value": "", "touched": false, "valid": false, "error": null}
+            },
+            "canSubmit": false
+        },
+        "steps": [
+            {
+                "method": "change",
+                "field": "year",
+                "value": "2026",
+                "expected": {
+                    "fields": {
+                        "number": {"value": "", "touched": false, "valid": false, "error": null},
+                        "name": {"value": "", "touched": false, "valid": false, "error": null},
+                        "month": {"value": "", "touched": false, "valid": false, "error": null},
+                        "year": {"value": "2026", "touched": false, "valid": false, "error": null},
+                        "cvv": {"value": "", "touched": false, "valid": false, "error": null}
+                    },
+                    "canSubmit": false
+                }
+            },
+            {
+                "method": "blur",
+                "field": "year",
+                "expected": {
+                    "fields": {
+                        "number": {"value": "", "touched": false, "valid": false, "error": null},
+                        "name": {"value": "", "touched": false, "valid": false, "error": null},
+                        "month": {"value": "", "touched": false, "valid": false, "error": null},
+                        "year": {"value": "2026", "touched": true, "valid": false, "error": "Invalid Year"},
+                        "cvv": {"value": "", "touched": false, "valid": false, "error": null}
+                    },
+                    "canSubmit": false
+                }
+            },
+            {
+                "method": "reset",
+                "expected": {
+                    "fields": {
+                        "number": {"value": "", "touched": false, "valid": false, "error": null},
+                        "name": {"value": "", "touched": false, "valid": false, "error": null},
+                        "month": {"value": "", "touched": false, "valid": false, "error": null},
+                        "year": {"value": "", "touched": false, "valid": false, "error": null},
+                        "cvv": {"value": "", "touched": false, "valid": false, "error": null}
+                    },
+                    "canSubmit": false
+                }
+            },
+            {
+                "method": "change",
+                "field": "year",
+                "value": "2099",
+                "expected": {
+                    "fields": {
+                        "number": {"value": "", "touched": false, "valid": false, "error": null},
+                        "name": {"value": "", "touched": false, "valid": false, "error": null},
+                        "month": {"value": "", "touched": false, "valid": false, "error": null},
+                        "year": {"value": "2099", "touched": false, "valid": true, "error": null},
+                        "cvv": {"value": "", "touched": false, "valid": false, "error": null}
+                    },
+                    "canSubmit": false
+                }
+            },
+            {
+                "method": "blur",
+                "field": "year",
+                "expected": {
+                    "fields": {
+                        "number": {"value": "", "touched": false, "valid": false, "error": null},
+                        "name": {"value": "", "touched": false, "valid": false, "error": null},
+                        "month": {"value": "", "touched": false, "valid": false, "error": null},
+                        "year": {"value": "2099", "touched": true, "valid": true, "error": null},
+                        "cvv": {"value": "", "touched": false, "valid": false, "error": null}
+                    },
+                    "canSubmit": false
+                }
+            }
+        ]
+    }
+]

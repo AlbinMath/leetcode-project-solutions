@@ -1,0 +1,10 @@
+Q1
+How do you preserve line order when a product is removed and added again?
+
+Active cart lines are stored in an insertion-ordered Python dictionary (`self._lines: dict[str, int]`) mapping `productId` to its positive quantity, kept separate from the fixed catalogue list (`self._products`). Updating an existing positive line overwrites its quantity in place so its position is preserved, whereas setting a quantity to `0` deletes the key via `self._lines.pop(productId, None)`. When a previously removed product is added or updated to a positive quantity again, inserting its `productId` back into `self._lines` places it at the end of the cart while `self._products` keeps the original catalogue order.
+
+Q2
+How did you verify that caller inputs, old snapshots and separate carts cannot change one another?
+
+
+In `ShoppingCart.__init__`, the input catalogue is defensively copied into new `Product` objects stored only on `self`, so mutating or clearing the caller's list has no effect. Every call to `snapshot()` constructs fresh `CartSnapshot`, `list`, `CatalogProduct`, and `CartItem` instances, and all state lives on per-instance attributes with no shared mutable globals. This was verified by running `test_client.py`, which mutates and clears the caller's `products` list after construction, mutates fields and lists on returned snapshots with `mutate_snapshot()`, re-asserts all previously captured snapshots against expected fixtures, and creates/modifies a second `ShoppingCart` instance without affecting the first.

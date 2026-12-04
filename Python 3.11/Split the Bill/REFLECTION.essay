@@ -1,0 +1,4 @@
+Q1
+When the total does not divide evenly, who gets the leftover cents in your split, and why?
+
+The first people in the list each get one extra cent until the remainder is used up. This ensures every share differs by at most 1 cent, the shares sum to the exact total, and the same input always produces the same split. By contrast, giving the entire remainder to a single person (such as the payer) would cause shares to differ by more than 1 cent whenever the remainder is 2 or more (for example, splitting 1002 cents 4 ways would give [252, 250, 250, 250] instead of [251, 251, 250, 250]), while randomizing who gets the extra cents would break determinism. The minor trade-off of this approach is a slight positional bias toward the first entries in the list, which is predictable and easy to audit.

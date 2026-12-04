@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Payment Form Validation</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <main>
+        <p class="eyebrow">FORM WORKSHOP</p>
+        <h1>Payment details</h1>
+        <p>Enter the exercise fields below. Validation year: 2026.</p>
+        <form novalidate>
+            <div id="fields"></div>
+            <div class="actions">
+                <button data-test-id="submit-button" disabled>Submit</button><button type="button"
+                    id="reset">Reset</button>
+            </div>
+        </form>
+        <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/app.js"></script>
+</body>
+
+</html>

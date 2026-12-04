@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Transactions List</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <main>
+        <header>
+            <p class="eyebrow">ACTIVITY VIEW</p>
+            <h1>Transactions</h1>
+            <p>Choose a view of the supplied records.</p>
+        </header>
+        <nav id="filters" aria-label="Transaction filter"></nav>
+        <section id="items" aria-live="polite"></section>
+        <div class="actions">
+            <button id="replace">Load updated records</button><button id="restore">Restore sample</button>
+        </div>
+        <p id="status" role="status"></p>
+    </main>
+    <script type="module" src="/app.js"></script>
+</body>
+
+</html>

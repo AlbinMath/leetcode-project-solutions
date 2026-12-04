@@ -1,0 +1,54 @@
+{
+    "initial": [
+        {
+            "id": 101,
+            "date": "03-11-2026",
+            "txnType": "credit",
+            "amount": "$24.00",
+            "location": {
+                "id": 1101,
+                "address": "18 Orchard Road",
+                "city": "Westhaven",
+                "zipCode": 12101
+            }
+        },
+        {
+            "id": 102,
+            "date": "04-11-2026",
+            "txnType": "debit",
+            "amount": "$8.50",
+            "location": {
+                "id": 1102,
+                "address": "7 Bridge Street",
+                "city": "Eastford",
+                "zipCode": 12102
+            }
+        }
+    ],
+    "updated": [
+        {
+            "id": 103,
+            "date": "05-11-2026",
+            "txnType": "debit",
+            "amount": "$17.20",
+            "location": {
+                "id": 1103,
+                "address": "12 Harbor Walk",
+                "city": "Seabrook",
+                "zipCode": 12103
+            }
+        },
+        {
+            "id": 104,
+            "date": "06-11-2026",
+            "txnType": "credit",
+            "amount": "$63.10",
+            "location": {
+                "id": 1104,
+                "address": "33 Willow Lane",
+                "city": "Brookfield",
+                "zipCode": 12104
+            }
+        }
+    ]
+}

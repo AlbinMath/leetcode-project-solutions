@@ -1,0 +1,23 @@
+Q1
+Explain how you distinguish syntax errors from policy validation errors.
+
+Syntax and subset-grammar checks are isolated in `json_parser.parse` (along with ASCII decoding in `cli.py`). Any malformed JSON syntax, unsupported construct (`null`, arrays, nested objects, decimals, exponents, `\u` escapes, raw control characters, or non-ASCII characters), trailing non-whitespace, duplicate decoded key, or signed 64-bit integer overflow raises `ValueError("invalid_json")`.
+Once `parse` returns a `dict`, `policy.evaluate` validates the request schema, exact types, and domain bounds before running any business rules. Missing or extra keys (`request.keys() != fields`), wrong types (`type(x) is not int` / `is not bool`, ensuring booleans are never treated as integers), or out-of-range values (`rating` outside `1..5`, or `value_cents`/`account_age_days`/`days_since_purchase` outside `0..2**63 - 1`) raise `ValueError("invalid_request")`. In `cli.py`, each physical line is evaluated in its own `try/except ValueError` block so errors on one line never affect subsequent lines.
+
+Q2
+Which parser tests demonstrate overflow safety and complete input consumption?
+
+In `test_regression.py` (`ParserRegressionTests`), `test_integer_bounds_and_overflow` demonstrates overflow safety by verifying that `2**63 - 1`, `-(2**63)`, and `-0` are accepted, whereas `2**63`, `-(2**63) - 1`, 20+ digit integers, leading `+`/`0`, decimals, and exponents all raise `ValueError("invalid_json")` instead of silently returning `0`.
+`test_complete_input_consumption` (alongside `test_malformed` in `test_client.py`) demonstrates complete input consumption by verifying that empty/whitespace-only lines, truncated objects, trailing commas, trailing tokens after `}` (`{} {}`, `{"a":1} trailing`), adjacent invalid tokens (`{"a":truefalse}`), and disallowed whitespace (`\v`) all raise `ValueError("invalid_json")` when `parse` checks `position != len(text)`.
+
+
+Q3
+How would you replace this limited parser with a maintained JSON library while preserving behavior?
+
+You can wrap Python's `json.loads` with pre-validation and decoder hooks to preserve the exact flat-subset contract:
+1. Validate raw input before decoding: require `type(text) is str`, restrict outside-string whitespace to `" \t\r\n"`, and reject non-ASCII bytes, raw controls, `\u` escapes, and unsupported escape sequences.
+2. Supply `parse_float` and `parse_constant` hooks that unconditionally raise `ValueError("invalid_json")` to reject decimals, exponents, `NaN`, and `Infinity`.
+3. Supply a `parse_int` hook that checks digit length (`<= 19` excluding `-`) and bounds (`-(2**63) <= n <= 2**63 - 1`), raising `ValueError("invalid_json")` on overflow without hitting Python's `int_max_str_digits` limit.
+4. Supply an `object_pairs_hook` that rejects duplicate decoded keys (`if k in obj`), nested objects (`dict`), arrays (`list`), and `null` (`None`), then verify the top-level return value is a `dict` and convert any `json.JSONDecodeError` into `ValueError("invalid_json")`.
+
+
