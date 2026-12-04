@@ -9,11 +9,11 @@ A unified multi-language monorepo containing completed **LeetCode Project** engi
 | Track | Status | Projects |
 | --- | --- | ---: |
 | **[Python 3.11](./Python%203.11/README.md)** | Active | 14 |
-| **[C++ 20](./C++%2020/README.md)** | Reserved | 0 |
-| **[Go](./Go/README.md)** | Reserved | 0 |
+| **[C++ 20](./C++%2020/README.md)** | In Progress | 1 |
+| **[Go](./Go/README.md)** | In Progress | 1 |
 | **[Java 21](./Java%2021/README.md)** | In Progress | 1 |
-| **[Node.js 20](./Node.js%2020/README.md)** | Reserved | 0 |
-| **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | Reserved | 0 |
+| **[Node.js 20](./Node.js%2020/README.md)** | In Progress | 1 |
+| **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | In Progress | 1 |
 
 ### Python 3.11 Highlights
 
@@ -147,20 +147,24 @@ leetcode-project-solutions/
 ├── README.md
 ├── C++ 20/
 │   ├── .gitkeep
-│   └── README.md
+│   ├── README.md
+│   └── Rate Limiter/
 ├── Go/
 │   ├── .gitkeep
-│   └── README.md
+│   ├── README.md
+│   └── Rate Limiter/
 ├── Java 21/
 │   ├── .gitkeep
 │   ├── README.md
 │   └── Rate Limiter/
 ├── Node.js 20/
 │   ├── .gitkeep
-│   └── README.md
+│   ├── README.md
+│   └── Rate Limiter/
 ├── TypeScript (Node.js 24)/
 │   ├── .gitkeep
-│   └── README.md
+│   ├── README.md
+│   └── Rate Limiter/
 └── Python 3.11/
     ├── README.md
     ├── Aggregate Transactions/

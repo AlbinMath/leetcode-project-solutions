@@ -2,6 +2,9 @@
 
 - **Source:** [LeetCode – Rate Limiter](https://leetcode.com/project/?detail=rate-limiter)
 - **Language:** Python 3.11
+- **Mode:** Practice
+- **Difficulty:** Easy
+- **Time Limit:** 45 min
 - **AI Agent:** Allowed
 
 ## Background
@@ -24,8 +27,8 @@ Implement a rate limiter with two configurable strategies: **Sliding Window** an
 
 ## Topics
 
-- Rate Limiting
-- Sliding Window
-- Token Bucket
+- API Design
+- Backend
 - Concurrency
-- Synchronization
+- Infrastructure
+- System Design
