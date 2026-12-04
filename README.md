@@ -8,12 +8,12 @@ A unified multi-language monorepo containing completed **LeetCode Project** engi
 
 | Track | Status | Projects |
 | --- | --- | ---: |
-| **Python 3.11** | Active | 14 |
-| **C++ 20** | Reserved (`.gitkeep`) | 0 |
-| **Go** | Reserved (`.gitkeep`) | 0 |
-| **Java 21** | Reserved (`.gitkeep`) | 0 |
-| **Node.js 20** | Reserved (`.gitkeep`) | 0 |
-| **TypeScript (Node.js 24)** | Reserved (`.gitkeep`) | 0 |
+| **[Python 3.11](./Python%203.11/README.md)** | Active | 14 |
+| **[C++ 20](./C++%2020/README.md)** | Reserved | 0 |
+| **[Go](./Go/README.md)** | Reserved | 0 |
+| **[Java 21](./Java%2021/README.md)** | Reserved | 0 |
+| **[Node.js 20](./Node.js%2020/README.md)** | Reserved | 0 |
+| **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | Reserved | 0 |
 
 ### Python 3.11 Highlights
 
@@ -146,16 +146,22 @@ leetcode-project-solutions/
 ├── LICENSE
 ├── README.md
 ├── C++ 20/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── README.md
 ├── Go/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── README.md
 ├── Java 21/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── README.md
 ├── Node.js 20/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── README.md
 ├── TypeScript (Node.js 24)/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── README.md
 └── Python 3.11/
+    ├── README.md
     ├── Aggregate Transactions/
     ├── Apparel Shopping Cart/
     ├── Currency Conversion/
