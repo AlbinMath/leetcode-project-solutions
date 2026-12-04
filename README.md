@@ -11,7 +11,7 @@ A unified multi-language monorepo containing completed **LeetCode Project** engi
 | **[Python 3.11](./Python%203.11/README.md)** | Active | 14 |
 | **[C++ 20](./C++%2020/README.md)** | Reserved | 0 |
 | **[Go](./Go/README.md)** | Reserved | 0 |
-| **[Java 21](./Java%2021/README.md)** | Reserved | 0 |
+| **[Java 21](./Java%2021/README.md)** | In Progress | 1 |
 | **[Node.js 20](./Node.js%2020/README.md)** | Reserved | 0 |
 | **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | Reserved | 0 |
 
@@ -153,7 +153,8 @@ leetcode-project-solutions/
 │   └── README.md
 ├── Java 21/
 │   ├── .gitkeep
-│   └── README.md
+│   ├── README.md
+│   └── Rate Limiter/
 ├── Node.js 20/
 │   ├── .gitkeep
 │   └── README.md
