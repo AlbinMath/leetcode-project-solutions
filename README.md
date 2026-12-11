@@ -11,7 +11,7 @@ A unified multi-language monorepo containing completed **LeetCode Project** engi
 | **[Python 3.11](./Python%203.11/README.md)** | Active | 14 |
 | **[C++ 20](./C++%2020/README.md)** | In Progress | 1 |
 | **[Go](./Go/README.md)** | In Progress | 1 |
-| **[Java 21](./Java%2021/README.md)** | In Progress | 1 |
+| **[Java 21](./Java%2021/README.md)** | Active | 1 |
 | **[Node.js 20](./Node.js%2020/README.md)** | In Progress | 1 |
 | **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | In Progress | 1 |
 
@@ -20,6 +20,10 @@ A unified multi-language monorepo containing completed **LeetCode Project** engi
 - **14 / 14** completed projects with **100% behavior test pass rates** (`50 / 50` behavior score on every submission)
 - **Average Score:** **93.43 / 100** (range: `86` – `98` pts)
 - **Domains Covered:** Fintech & payments, REST APIs, concurrency & rate limiting, SQL & MongoDB persistence, graph routing, rule engines, state isolation, and web UI adapters
+
+### Java 21 Highlights
+
+- **1 / 1** completed project (**Rate Limiter**, **96 / 100**, `22 / 22` behavior checks passed)
 
 ---
 
