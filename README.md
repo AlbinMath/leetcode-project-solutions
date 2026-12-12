@@ -9,7 +9,7 @@ A unified multi-language monorepo containing completed **LeetCode Project** engi
 | Track | Status | Projects |
 | --- | --- | ---: |
 | **[Python 3.11](./Python%203.11/README.md)** | Active | 14 |
-| **[C++ 20](./C++%2020/README.md)** | In Progress | 1 |
+| **[C++ 20](./C++%2020/README.md)** | Active | 1 |
 | **[Go](./Go/README.md)** | In Progress | 1 |
 | **[Java 21](./Java%2021/README.md)** | Active | 1 |
 | **[Node.js 20](./Node.js%2020/README.md)** | In Progress | 1 |
@@ -24,6 +24,10 @@ A unified multi-language monorepo containing completed **LeetCode Project** engi
 ### Java 21 Highlights
 
 - **1 / 1** completed project (**Rate Limiter**, **96 / 100**, `22 / 22` behavior checks passed)
+
+### C++ 20 Highlights
+
+- **1 / 1** completed project (**Rate Limiter**, **85 / 100**, `22 / 22` behavior checks passed, `10 / 10` design reasoning)
 
 ---
 
