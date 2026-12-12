@@ -11,12 +11,12 @@ A unified multi-language monorepo containing **LeetCode Project** engineering ch
 | **[Python 3.11](./Python%203.11/README.md)** | Active | 14 | 14 | **93.43 / 100** (`86`–`98`) |
 | **[Java 21](./Java%2021/README.md)** | Active | 1 | 1 | **96 / 100** |
 | **[C++ 20](./C++%2020/README.md)** | Active | 1 | 1 | **85 / 100** |
-| **[Go](./Go/README.md)** | In Progress | 1 | 0 | Implemented (`6 / 6` tests) |
+| **[Go](./Go/README.md)** | Active | 1 | 1 | **93 / 100** |
 | **[Node.js 20](./Node.js%2020/README.md)** | In Progress | 1 | 0 | Description added |
 | **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | In Progress | 1 | 0 | Description added |
 
 ### Highlights
-- **16 / 16** submitted projects across **Python 3.11**, **Java 21**, and **C++ 20** achieved **100% code behavior scores** (`50 / 50` on every submission).
+- **17 / 17** submitted projects across **Python 3.11**, **Java 21**, **C++ 20**, and **Go** achieved **100% code behavior scores** (`50 / 50` on every submission).
 - **Domains Covered:** Fintech & payments, REST APIs, concurrency & rate limiting, SQL & MongoDB persistence, graph routing, rule engines, state isolation, and web UI adapters.
 
 ---
@@ -190,15 +190,15 @@ STRATEGY=policy_a ./build/server
 
 ### Projects Index
 
-| # | Project | Domain & Focus | Key Modules | Status | Behavior Checks |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | [Rate Limiter](./Go/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `rate_limiter.go`, `types.go`, `cmd/server/main.go` | Implemented | 6 / 6 passed *(local + `-race`)* |
+| # | Project | Domain & Focus | Key Modules | Score | Behavior Checks |
+| ---: | --- | --- | --- | ---: | --- |
+| 1 | [Rate Limiter](./Go/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `rate_limiter.go`, `types.go`, `cmd/server/main.go` | **93 / 100** | 22 / 22 passed |
 
 ### Go Project Details
 
-1. **Rate Limiter** ([folder](./Go/Rate%20Limiter) · [reflection](./Go/Rate%20Limiter/REFLECTION.essay) · [description](./Go/Rate%20Limiter/Description.md))
-   - **Problem:** Thread-safe Go `RateLimiter` using `sync.Mutex`, monotonic `time.Now()` sampling once per `Check`, typed `windowState` (`[]time.Time` compacted in place) and `bucketState` (`*tokenBucket`) maps, and HTTP integration (`cmd/server` + `cmd/test-client`).
-   - **Files:** `rate_limiter.go`, `types.go`, `rate_limiter_test.go`, `cmd/server/main.go`, `cmd/test-client/main.go`, `go.mod`, `Description.md`, `OVERVIEW.md`, `README.md`, `REFLECTION.essay`.
+1. **Rate Limiter** ([folder](./Go/Rate%20Limiter) · [result](./Go/Rate%20Limiter/result.md) · [reflection](./Go/Rate%20Limiter/REFLECTION.essay))
+   - **Problem:** Thread-safe Go `RateLimiter` using `sync.Mutex`, monotonic `time.Now()` sampling once per `Check`, typed `windowState` (`[]time.Time` compacted in place) and `bucketState` (`*tokenBucket`) maps, and HTTP integration (`cmd/server` + `cmd/test-client`). Earned `9.5 / 10` on Design Reasoning (`Q1: 90/100`, `Q2: 100/100`).
+   - **Files:** `rate_limiter.go`, `types.go`, `rate_limiter_test.go`, `cmd/server/main.go`, `cmd/test-client/main.go`, `go.mod`, `Description.md`, `OVERVIEW.md`, `README.md`, `REFLECTION.essay`, `result.md`.
    - **Dependencies:** Go standard library (`go 1.22` in `go.mod`; tested with `go1.24.1`).
 
 ### Running Go Tests

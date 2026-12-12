@@ -8,16 +8,18 @@ This directory contains **Go** LeetCode Project solutions.
 
 ## Track Summary
 
-- **Projects:** `1` *(implemented; `6 / 6` unit tests + HTTP smoke tests passed locally)*
+- **Completed Projects:** `1 / 1`
+- **Behavior Test Pass Rate:** `100%` (`50 / 50` behavior score)
+- **Score:** **93 / 100** (`22 / 22` tests passed)
 - **Target Runtime:** Go 1.22+ (`go test ./...`)
 
 ---
 
 ## Projects Index
 
-| # | Project | Focus Areas | Implementation Files | Tests | Status | Docs |
-| ---: | --- | --- | --- | --- | --- | --- |
-| 1 | [Rate Limiter](./Rate%20Limiter) | Sliding Window & Token Bucket LLM API gateway rate limiter, concurrency | `rate_limiter.go`, `types.go`, `cmd/server/main.go` | `rate_limiter_test.go`, `cmd/test-client/main.go` | Implemented (`6/6` local tests passed) | [README](./Rate%20Limiter/README.md) · [Reflection](./Rate%20Limiter/REFLECTION.essay) · [Description](./Rate%20Limiter/Description.md) |
+| # | Project | Focus Areas | Implementation Files | Tests | Score | Docs & Reports |
+| ---: | --- | --- | --- | --- | ---: | --- |
+| 1 | [Rate Limiter](./Rate%20Limiter) | Sliding Window & Token Bucket LLM API gateway rate limiter, concurrency | `rate_limiter.go`, `types.go`, `cmd/server/main.go` | `rate_limiter_test.go`, `cmd/test-client/main.go` | **93 / 100** *(22/22)* | [README](./Rate%20Limiter/README.md) · [Result](./Rate%20Limiter/result.md) · [Reflection](./Rate%20Limiter/REFLECTION.essay) · [Description](./Rate%20Limiter/Description.md) |
 
 ---
 
@@ -38,7 +40,7 @@ Each project added to this folder follows the same self-contained layout used in
 
 ```bash
 cd "Rate Limiter"
-go test -v -race ./...
+go test -v -race -buildvcs=false ./...
 ```
 
 Optional HTTP smoke test (`cmd/server` on port `8080` + `cmd/test-client`):
