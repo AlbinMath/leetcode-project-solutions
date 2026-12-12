@@ -27,6 +27,7 @@ Description.txt
 Thumbs.db
 
 # IDE / editor folders
+.vscode
 .vscode/
 .idea/
 .theia/
@@ -45,3 +46,7 @@ build/
 *.class
 *.jar
 target/
+
+# Git files
+.gitignore
+.gitkeep
