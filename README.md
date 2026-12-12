@@ -11,7 +11,7 @@ A unified multi-language monorepo containing **LeetCode Project** engineering ch
 | **[Python 3.11](./Python%203.11/README.md)** | Active | 14 | 14 | **93.43 / 100** (`86`–`98`) |
 | **[Java 21](./Java%2021/README.md)** | Active | 1 | 1 | **96 / 100** |
 | **[C++ 20](./C++%2020/README.md)** | Active | 1 | 1 | **85 / 100** |
-| **[Go](./Go/README.md)** | In Progress | 1 | 0 | Description added |
+| **[Go](./Go/README.md)** | In Progress | 1 | 0 | Implemented (`6 / 6` tests) |
 | **[Node.js 20](./Node.js%2020/README.md)** | In Progress | 1 | 0 | Description added |
 | **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | In Progress | 1 | 0 | Description added |
 
@@ -190,16 +190,31 @@ STRATEGY=policy_a ./build/server
 
 ### Projects Index
 
-| # | Project | Domain & Focus | Status | Docs |
-| ---: | --- | --- | --- | --- |
-| 1 | [Rate Limiter](./Go/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | Description added | [Description](./Go/Rate%20Limiter/Description.md) · [Track README](./Go/README.md) |
+| # | Project | Domain & Focus | Key Modules | Status | Behavior Checks |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | [Rate Limiter](./Go/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `rate_limiter.go`, `types.go`, `cmd/server/main.go` | Implemented | 6 / 6 passed *(local + `-race`)* |
 
 ### Go Project Details
 
-1. **Rate Limiter** ([folder](./Go/Rate%20Limiter) · [description](./Go/Rate%20Limiter/Description.md))
-   - **Problem:** In-memory rate limiter for an LLM API gateway with Sliding Window and Token Bucket strategies, concurrent access safety, and isolated `(client, endpoint)` state.
-   - **Files:** `Description.md` *(awaiting Go starter code & implementation)*.
-   - **Planned Verification:** `go test ./...`.
+1. **Rate Limiter** ([folder](./Go/Rate%20Limiter) · [reflection](./Go/Rate%20Limiter/REFLECTION.essay) · [description](./Go/Rate%20Limiter/Description.md))
+   - **Problem:** Thread-safe Go `RateLimiter` using `sync.Mutex`, monotonic `time.Now()` sampling once per `Check`, typed `windowState` (`[]time.Time` compacted in place) and `bucketState` (`*tokenBucket`) maps, and HTTP integration (`cmd/server` + `cmd/test-client`).
+   - **Files:** `rate_limiter.go`, `types.go`, `rate_limiter_test.go`, `cmd/server/main.go`, `cmd/test-client/main.go`, `go.mod`, `Description.md`, `OVERVIEW.md`, `README.md`, `REFLECTION.essay`.
+   - **Dependencies:** Go standard library (`go 1.22` in `go.mod`; tested with `go1.24.1`).
+
+### Running Go Tests
+
+```bash
+cd "Go/Rate Limiter"
+go test -v -race -buildvcs=false ./...
+```
+
+Optional HTTP smoke test (`cmd/server` on port `8080` + `cmd/test-client`):
+
+```bash
+STRATEGY=policy_a go run -buildvcs=false ./cmd/server
+# In a second terminal:
+go run -buildvcs=false ./cmd/test-client
+```
 
 ---
 
