@@ -12,7 +12,7 @@ A unified multi-language monorepo containing **LeetCode Project** engineering ch
 | **[Java 21](./Java%2021/README.md)** | Active | 1 | 1 | **96 / 100** |
 | **[C++ 20](./C++%2020/README.md)** | Active | 1 | 1 | **85 / 100** |
 | **[Go](./Go/README.md)** | Active | 1 | 1 | **93 / 100** |
-| **[Node.js 20](./Node.js%2020/README.md)** | In Progress | 1 | 0 | Description added |
+| **[Node.js 20](./Node.js%2020/README.md)** | In Progress | 1 | 0 | Implemented *(local checks passed)* |
 | **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | In Progress | 1 | 0 | Description added |
 
 ### Highlights
@@ -222,16 +222,27 @@ go run -buildvcs=false ./cmd/test-client
 
 ### Projects Index
 
-| # | Project | Domain & Focus | Status | Docs |
-| ---: | --- | --- | --- | --- |
-| 1 | [Rate Limiter](./Node.js%2020/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | Description added | [Description](./Node.js%2020/Rate%20Limiter/Description.md) · [Track README](./Node.js%2020/README.md) |
+| # | Project | Domain & Focus | Key Modules | Status | Behavior Checks |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | [Rate Limiter](./Node.js%2020/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `rate_limiter.js`, `server.js` | Implemented | Local unit + HTTP smoke passed |
 
 ### Node.js 20 Project Details
 
-1. **Rate Limiter** ([folder](./Node.js%2020/Rate%20Limiter) · [description](./Node.js%2020/Rate%20Limiter/Description.md))
-   - **Problem:** In-memory rate limiter for an LLM API gateway with Sliding Window and Token Bucket strategies, continuous refill, and isolated `(client, endpoint)` state.
-   - **Files:** `Description.md` *(awaiting Node.js 20 starter code & implementation)*.
-   - **Planned Verification:** `npm test`.
+1. **Rate Limiter** ([folder](./Node.js%2020/Rate%20Limiter) · [reflection](./Node.js%2020/Rate%20Limiter/REFLECTION.essay) · [description](./Node.js%2020/Rate%20Limiter/Description.md))
+   - **Problem:** Synchronous single-event-loop `RateLimiter` using `process.hrtime.bigint()`, collision-free `JSON.stringify([clientId, endpoint])` keys, typed `windowState` / `bucketState` maps, and HTTP server integration (`server.js` + `test_client.js`).
+   - **Files:** `rate_limiter.js`, `server.js`, `test_client.js`, `test_client.test.js`, `package.json`, `Description.md`, `OVERVIEW.md`, `README.md`, `REFLECTION.essay`.
+   - **Dependencies:** Node.js standard library (`engines`: `>=24 <25` in `package.json`; verified locally on `Node v22.15.1`).
+
+### Running Node.js 20 Tests
+
+```bash
+cd "Node.js 20/Rate Limiter"
+STRATEGY=policy_a node server.js
+# In a second terminal:
+node test_client.js
+# or
+npm test
+```
 
 ---
 
