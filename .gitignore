@@ -50,3 +50,6 @@ target/
 # Git files
 .gitignore
 .gitkeep
+
+
+AGENTS.md
