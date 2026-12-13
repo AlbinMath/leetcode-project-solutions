@@ -12,11 +12,11 @@ A unified multi-language monorepo containing **LeetCode Project** engineering ch
 | **[Java 21](./Java%2021/README.md)** | Active | 1 | 1 | **96 / 100** |
 | **[C++ 20](./C++%2020/README.md)** | Active | 1 | 1 | **85 / 100** |
 | **[Go](./Go/README.md)** | Active | 1 | 1 | **93 / 100** |
-| **[Node.js 20](./Node.js%2020/README.md)** | In Progress | 1 | 0 | Implemented *(local checks passed)* |
+| **[Node.js 20](./Node.js%2020/README.md)** | Active | 1 | 1 | **82 / 100** |
 | **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | In Progress | 1 | 0 | Description added |
 
 ### Highlights
-- **17 / 17** submitted projects across **Python 3.11**, **Java 21**, **C++ 20**, and **Go** achieved **100% code behavior scores** (`50 / 50` on every submission).
+- **18 / 18** submitted projects across **Python 3.11**, **Java 21**, **C++ 20**, **Go**, and **Node.js 20** achieved **100% code behavior scores** (`50 / 50` on every submission).
 - **Domains Covered:** Fintech & payments, REST APIs, concurrency & rate limiting, SQL & MongoDB persistence, graph routing, rule engines, state isolation, and web UI adapters.
 
 ---
@@ -222,15 +222,15 @@ go run -buildvcs=false ./cmd/test-client
 
 ### Projects Index
 
-| # | Project | Domain & Focus | Key Modules | Status | Behavior Checks |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | [Rate Limiter](./Node.js%2020/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `rate_limiter.js`, `server.js` | Implemented | Local unit + HTTP smoke passed |
+| # | Project | Domain & Focus | Key Modules | Score | Behavior Checks |
+| ---: | --- | --- | --- | ---: | --- |
+| 1 | [Rate Limiter](./Node.js%2020/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `rate_limiter.js`, `server.js` | **82 / 100** | 22 / 22 passed |
 
 ### Node.js 20 Project Details
 
-1. **Rate Limiter** ([folder](./Node.js%2020/Rate%20Limiter) · [reflection](./Node.js%2020/Rate%20Limiter/REFLECTION.essay) · [description](./Node.js%2020/Rate%20Limiter/Description.md))
-   - **Problem:** Synchronous single-event-loop `RateLimiter` using `process.hrtime.bigint()`, collision-free `JSON.stringify([clientId, endpoint])` keys, typed `windowState` / `bucketState` maps, and HTTP server integration (`server.js` + `test_client.js`).
-   - **Files:** `rate_limiter.js`, `server.js`, `test_client.js`, `test_client.test.js`, `package.json`, `Description.md`, `OVERVIEW.md`, `README.md`, `REFLECTION.essay`.
+1. **Rate Limiter** ([folder](./Node.js%2020/Rate%20Limiter) · [result](./Node.js%2020/Rate%20Limiter/result.md) · [reflection](./Node.js%2020/Rate%20Limiter/REFLECTION.essay))
+   - **Problem:** Synchronous single-event-loop `RateLimiter` using `process.hrtime.bigint()`, collision-free `JSON.stringify([clientId, endpoint])` keys, typed `windowState` / `bucketState` maps, and HTTP server integration (`server.js` + `test_client.js`). Earned `10 / 10` on Design Reasoning (`100 / 100` on both Q1 and Q2).
+   - **Files:** `rate_limiter.js`, `server.js`, `test_client.js`, `test_client.test.js`, `package.json`, `Description.md`, `OVERVIEW.md`, `README.md`, `REFLECTION.essay`, `result.md`.
    - **Dependencies:** Node.js standard library (`engines`: `>=24 <25` in `package.json`; verified locally on `Node v22.15.1`).
 
 ### Running Node.js 20 Tests

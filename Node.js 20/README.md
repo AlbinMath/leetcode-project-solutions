@@ -8,16 +8,18 @@ This directory contains **Node.js** (JavaScript) LeetCode Project solutions.
 
 ## Track Summary
 
-- **Projects:** `1` *(implemented; unit checks and live HTTP smoke tests passed locally on `Node v22.15.1`)*
+- **Completed Projects:** `1 / 1`
+- **Behavior Test Pass Rate:** `100%` (`50 / 50` behavior score)
+- **Score:** **82 / 100** (`22 / 22` tests passed, `10 / 10` design reasoning)
 - **Target Runtime:** Node.js (`engines` in `package.json`: `>=24 <25`, ESM `"type": "module"`)
 
 ---
 
 ## Projects Index
 
-| # | Project | Focus Areas | Implementation Files | Tests | Status | Docs |
-| ---: | --- | --- | --- | --- | --- | --- |
-| 1 | [Rate Limiter](./Rate%20Limiter) | Sliding Window & Token Bucket LLM API gateway rate limiter, event-loop atomicity | `rate_limiter.js`, `server.js` | `test_client.test.js`, `test_client.js` | Implemented *(local checks passed)* | [README](./Rate%20Limiter/README.md) · [Reflection](./Rate%20Limiter/REFLECTION.essay) · [Description](./Rate%20Limiter/Description.md) |
+| # | Project | Focus Areas | Implementation Files | Tests | Score | Docs & Reports |
+| ---: | --- | --- | --- | --- | ---: | --- |
+| 1 | [Rate Limiter](./Rate%20Limiter) | Sliding Window & Token Bucket LLM API gateway rate limiter, event-loop atomicity | `rate_limiter.js`, `server.js` | `test_client.test.js`, `test_client.js` | **82 / 100** *(22/22)* | [README](./Rate%20Limiter/README.md) · [Result](./Rate%20Limiter/result.md) · [Reflection](./Rate%20Limiter/REFLECTION.essay) · [Description](./Rate%20Limiter/Description.md) |
 
 ---
 
