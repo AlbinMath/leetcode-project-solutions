@@ -287,23 +287,18 @@ leetcode-project-solutions/
 ├── LICENSE
 ├── README.md
 ├── C++ 20/
-│   ├── .gitkeep
 │   ├── README.md
 │   └── Rate Limiter/
 ├── Go/
-│   ├── .gitkeep
 │   ├── README.md
 │   └── Rate Limiter/
 ├── Java 21/
-│   ├── .gitkeep
 │   ├── README.md
 │   └── Rate Limiter/
 ├── Node.js 20/
-│   ├── .gitkeep
 │   ├── README.md
 │   └── Rate Limiter/
 ├── TypeScript (Node.js 24)/
-│   ├── .gitkeep
 │   ├── README.md
 │   └── Rate Limiter/
 └── Python 3.11/
