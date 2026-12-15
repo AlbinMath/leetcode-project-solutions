@@ -1,0 +1,20 @@
+{
+    "name": "rate-limiter-typescript",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=24 <25"
+    },
+    "scripts": {
+        "start": "node server.js",
+        "test": "node --test test_client.test.js",
+        "build": "tsc -p tsconfig.json",
+        "pretest": "npm run build",
+        "prestart": "npm run build"
+    },
+    "devDependencies": {
+        "typescript": "5.9.3",
+        "@types/node": "24.0.0"
+    }
+}
