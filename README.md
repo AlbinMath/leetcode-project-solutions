@@ -13,7 +13,7 @@ A unified multi-language monorepo containing **LeetCode Project** engineering ch
 | **[C++ 20](./C++%2020/README.md)** | Active | 1 | 1 | **85 / 100** |
 | **[Go](./Go/README.md)** | Active | 1 | 1 | **93 / 100** |
 | **[Node.js 20](./Node.js%2020/README.md)** | Active | 1 | 1 | **82 / 100** |
-| **[TypeScript (Node.js 24)](./TypeScript%20(Node.js%2024)/README.md)** | In Progress | 1 | 0 | Implemented *(6 / 6 local tests passed)* |
+| **[TypeScript (Node.js 24)](./TypeScript%20%28Node.js%2024%29/README.md)** | In Progress | 1 | 0 | Implemented *(6 / 6 local tests passed)* |
 
 ### Highlights
 - **18 / 18** submitted projects across **Python 3.11**, **Java 21**, **C++ 20**, **Go**, and **Node.js 20** achieved **100% code behavior scores** (`50 / 50` on every submission).
@@ -252,13 +252,13 @@ npm test
 
 | # | Project | Domain & Focus | Key Modules | Status | Behavior Checks |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | [Rate Limiter](./TypeScript%20(Node.js%2024)/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `src/rate_limiter.ts`, `src/types.ts`, `server.js` | Implemented *(local checks passed)* | 6 / 6 passed *(local + HTTP smoke)* |
+| 1 | [Rate Limiter](./TypeScript%20%28Node.js%2024%29/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `src/rate_limiter.ts`, `src/types.ts`, `server.js` | Implemented *(local checks passed)* | 6 / 6 passed *(local + HTTP smoke)* |
 
 ### TypeScript (Node.js 24) Project Details
 
-1. **Rate Limiter** ([folder](./TypeScript%20(Node.js%2024)/Rate%20Limiter) · [reflection](./TypeScript%20(Node.js%2024)/Rate%20Limiter/REFLECTION.essay) · [description](./TypeScript%20(Node.js%2024)/Rate%20Limiter/Description.md))
+1. **Rate Limiter** ([folder](./TypeScript%20%28Node.js%2024%29/Rate%20Limiter) · [result](./TypeScript%20%28Node.js%2024%29/Rate%20Limiter/result.md) · [reflection](./TypeScript%20%28Node.js%2024%29/Rate%20Limiter/REFLECTION.essay) · [description](./TypeScript%20%28Node.js%2024%29/Rate%20Limiter/Description.md))
    - **Problem:** Strict TypeScript `RateLimiter` allocating only the active policy map (`windowState` or `bucketState`), private `policyA`/`policyB` helpers with required monotonic `nowNs: bigint` (`process.hrtime.bigint()`), collision-free `JSON.stringify([clientId, endpoint])` keys, and HTTP server integration (`server.js` + `test_client.js`).
-   - **Files:** `src/rate_limiter.ts`, `src/types.ts`, `server.js`, `test_client.js`, `test_client.test.js`, `package.json`, `package-lock.json`, `tsconfig.json`, `Description.md`, `OVERVIEW.md`, `README.md`, `REFLECTION.essay`.
+   - **Files:** `src/rate_limiter.ts`, `src/types.ts`, `server.js`, `test_client.js`, `test_client.test.js`, `package.json`, `package-lock.json`, `tsconfig.json`, `Description.md`, `OVERVIEW.md`, `README.md`, `REFLECTION.essay`, `result.md`.
    - **Dependencies:** TypeScript `5.9.3`, `@types/node` `24.0.0` (`engines`: `>=24 <25` in `package.json`; verified locally on `Node v22.15.1`).
 
 ### Running TypeScript Tests
