@@ -13,10 +13,10 @@ A unified multi-language monorepo containing **LeetCode Project** engineering ch
 | **[C++ 20](./C++%2020/README.md)** | Active | 1 | 1 | **85 / 100** |
 | **[Go](./Go/README.md)** | Active | 1 | 1 | **93 / 100** |
 | **[Node.js 20](./Node.js%2020/README.md)** | Active | 1 | 1 | **82 / 100** |
-| **[TypeScript (Node.js 24)](./TypeScript%20%28Node.js%2024%29/README.md)** | In Progress | 1 | 0 | Implemented *(6 / 6 local tests passed)* |
+| **[TypeScript (Node.js 24)](./TypeScript%20%28Node.js%2024%29/README.md)** | Active | 1 | 1 | **90 / 100** |
 
 ### Highlights
-- **18 / 18** submitted projects across **Python 3.11**, **Java 21**, **C++ 20**, **Go**, and **Node.js 20** achieved **100% code behavior scores** (`50 / 50` on every submission).
+- **19 / 19** submitted projects across all **6** tracks (**Python 3.11**, **Java 21**, **C++ 20**, **Go**, **Node.js 20**, and **TypeScript (Node.js 24)**) achieved **100% code behavior scores** (`50 / 50` on every submission).
 - **Domains Covered:** Fintech & payments, REST APIs, concurrency & rate limiting, SQL & MongoDB persistence, graph routing, rule engines, state isolation, and web UI adapters.
 
 ---
@@ -250,9 +250,9 @@ npm test
 
 ### Projects Index
 
-| # | Project | Domain & Focus | Key Modules | Status | Behavior Checks |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | [Rate Limiter](./TypeScript%20%28Node.js%2024%29/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `src/rate_limiter.ts`, `src/types.ts`, `server.js` | Implemented *(local checks passed)* | 6 / 6 passed *(local + HTTP smoke)* |
+| # | Project | Domain & Focus | Key Modules | Score | Behavior Checks |
+| ---: | --- | --- | --- | ---: | --- |
+| 1 | [Rate Limiter](./TypeScript%20%28Node.js%2024%29/Rate%20Limiter) | Sliding Window & Token Bucket LLM gateway rate limiter | `src/rate_limiter.ts`, `src/types.ts`, `server.js` | **90 / 100** | 22 / 22 passed |
 
 ### TypeScript (Node.js 24) Project Details
 
